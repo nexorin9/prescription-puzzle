@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prescription-puzzle"
+version = "1.0.0"
+description = "用集换式套餐/临床包构筑隐喻的CLI谜题游戏，让药房管理者学习处方合规规则"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    {name = "Prescription Puzzle Team"}
+]
+keywords = ["处方", "合规", "游戏", "学习", "医院", "药房"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Healthcare Industry",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+]
+
+dependencies = [
+    "pydantic>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+]
+windows = [
+    "windows-curses>=2.0.0",
+]
+
+[project.scripts]
+prescription-puzzle = "prescription_puzzle.main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["prescription_puzzle*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"

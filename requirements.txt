@@ -1,0 +1,14 @@
+# 处方合规套装谜题器 - 依赖清单
+
+# 核心依赖
+# curses: 跨平台终端UI（Python内置，Windows需安装windows-curses）
+windows-curses>=2.0.0; platform_system == "Windows"
+pydantic>=2.0.0
+
+# 开发依赖
+pytest>=7.0.0
+pytest-cov>=4.0.0
+
+# 数据处理
+# 如需JSON Schema验证，可加：
+# jsonschema>=4.0.0
